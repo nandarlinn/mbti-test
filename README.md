@@ -3,6 +3,10 @@
 အလုပ်ခွင်ဆိုင်ရာ မေးခွန်း ၈၈ ခုနဲ့ MBTI type ၁၆ မျိုးထဲက အနီးစပ်ဆုံး type ကို ရှာပေးတဲ့ web app ပါ။
 ရလဒ်ကို **Ripple Down Rules (RDR)** နဲ့ တွက်ပါတယ်။
 
+🔗 **စမ်းကြည့်ရန်:** https://mbti-test-my.onrender.com/
+
+> Free server ဖြစ်လို့ အချိန်ကြာကြာ မသုံးထားရင် ပထမဆုံး ဖွင့်တဲ့အခါ စက္ကန့် ၃၀–၅၀ ခန့် ကြာနိုင်ပါတယ်။
+
 - Backend: Python **FastAPI**
 - Frontend: HTML / CSS / JavaScript (build tool မလို၊ FastAPI ကပဲ serve)
 - အဖြေ ၅ မျိုး: လုံးဝသဘောတူ (+2) · သဘောတူ (+1) · ကြားနေ (0) · သဘောမတူ (-1) · လုံးဝသဘောမတူ (-2)
