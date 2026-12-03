@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MBTI ကိုယ်ရည်ကိုယ်သွေး စစ်ဆေးမှု</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">MBTI <span>မြန်မာ</span></a>
+      <div class="progress" id="progress" hidden>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-text" id="progress-text">0%</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Intro -->
+    <section id="intro" class="screen">
+      <div class="hero">
+        <h1>သင့်ရဲ့ ကိုယ်ရည်ကိုယ်သွေး အမျိုးအစားကို ရှာဖွေပါ</h1>
+        <p class="lead">အလုပ်ခွင်ဆိုင်ရာ မေးခွန်း <b id="q-count">88</b> ခုကို ဖြေဆိုပြီး MBTI type ၁၆ မျိုးထဲက သင်နဲ့ အနီးစပ်ဆုံး type ကို သိရှိနိုင်ပါတယ်။</p>
+        <ul class="hero-points">
+          <li>⏱ ၁၀ – ၁၅ မိနစ်ခန့် ကြာပါမယ်</li>
+          <li>✔ မှန်တာ / မှားတာ မရှိပါ — ကိုယ့်အမှန်အတိုင်း ဖြေပါ</li>
+          <li>⚖ “ကြားနေ” ကို နည်းနိုင်သမျှ နည်းနည်း ရွေးပါ</li>
+        </ul>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="start-btn">စတင်မည်</button>
+          <button class="btn btn-ghost" id="resume-btn" hidden>ဆက်ဖြေမည်</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions -->
+    <section id="quiz" class="screen" hidden>
+      <p class="page-label" id="page-label"></p>
+      <form id="question-list" class="question-list" novalidate></form>
+      <div class="nav">
+        <button class="btn btn-ghost" id="prev-btn" type="button">← နောက်သို့</button>
+        <button class="btn btn-primary" id="next-btn" type="button" disabled>ရှေ့ဆက် →</button>
+      </div>
+      <p class="nav-hint" id="nav-hint">ဤစာမျက်နှာရှိ မေးခွန်းအားလုံးကို ဖြေပြီးမှ ရှေ့ဆက်နိုင်ပါမယ်။</p>
+    </section>
+
+    <!-- Loading -->
+    <section id="loading" class="screen center" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p>ရလဒ်ကို တွက်ချက်နေပါတယ်…</p>
+    </section>
+
+    <!-- Result -->
+    <section id="result" class="screen" hidden>
+      <div class="result-hero">
+        <p class="eyebrow">သင့်ရဲ့ ကိုယ်ရည်ကိုယ်သွေး အမျိုးအစား</p>
+        <h1 class="type-code" id="r-type"></h1>
+        <h2 class="type-title" id="r-title"></h2>
+        <p class="type-summary" id="r-summary"></p>
+      </div>
+
+      <div id="r-warnings"></div>
+
+      <h3 class="section-title">Dimension ၄ ခု</h3>
+      <div class="dim-grid" id="r-dims"></div>
+
+      <div id="r-notes"></div>
+
+      <div class="card-grid">
+        <article class="card"><h3>💪 အားသာချက်များ</h3><ul id="r-strengths"></ul></article>
+        <article class="card"><h3>🌱 တိုးတက်ရန် နေရာများ</h3><ul id="r-weaknesses"></ul></article>
+        <article class="card"><h3>🏢 အလုပ်ခွင် ပုံစံ</h3><p id="r-work"></p></article>
+        <article class="card"><h3>💼 သင့်တော်နိုင်သော အလုပ်များ</h3><ul id="r-careers"></ul></article>
+      </div>
+
+      <div id="r-similar"></div>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="restart-btn">ပြန်ဖြေမည်</button>
+      </div>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+  </main>
+
+  <footer class="footer container">
+    <p>ဤစစ်ဆေးမှုသည် ကိုယ့်ကိုယ်ကို နားလည်ရန် ရည်ရွယ်ချက်သာ ဖြစ်ပြီး စိတ်ပညာဆိုင်ရာ ရောဂါရှာဖွေမှု မဟုတ်ပါ။</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

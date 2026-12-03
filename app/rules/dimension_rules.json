@@ -1,0 +1,69 @@
+{
+  "description": "Per-dimension RDR knowledge base. Case attributes: first, second, tiebreak, pct_first, diff, neutral_ratio, answered_count.",
+  "trees": {
+    "letter": {
+      "id": "L0",
+      "desc": "Default: ဒုတိယ စာလုံး",
+      "if": true,
+      "then": {"letter": "$second", "tie": false},
+      "except": {
+        "id": "L1",
+        "desc": "ပထမ စာလုံးဘက် 50% ထက် ပိုရင် ပထမ စာလုံး",
+        "if": {"attr": "pct_first", "op": ">", "value": 50},
+        "then": {"letter": "$first"},
+        "cornerstone": {"pct_first": 70},
+        "else": {
+          "id": "L2",
+          "desc": "50/50 ညီနေရင် MBTI tie-break စည်းမျဉ်း (I, N, F, P)",
+          "if": {"attr": "pct_first", "op": "==", "value": 50},
+          "then": {"letter": "$tiebreak", "tie": true},
+          "cornerstone": {"pct_first": 50}
+        }
+      }
+    },
+    "clarity": {
+      "id": "C0",
+      "desc": "Default: အလွန်ရှင်းလင်း",
+      "if": true,
+      "then": {"clarity": "very_clear", "clarity_label": "အလွန်ရှင်းလင်း", "borderline": false},
+      "except": {
+        "id": "C1",
+        "desc": "diff < 75 → ရှင်းလင်း",
+        "if": {"attr": "diff", "op": "<", "value": 75},
+        "then": {"clarity": "clear", "clarity_label": "ရှင်းလင်း"},
+        "except": {
+          "id": "C2",
+          "desc": "diff < 50 → အသင့်အတင့်",
+          "if": {"attr": "diff", "op": "<", "value": 50},
+          "then": {"clarity": "moderate", "clarity_label": "အသင့်အတင့်"},
+          "except": {
+            "id": "C3",
+            "desc": "diff < 25 → အနည်းငယ်",
+            "if": {"attr": "diff", "op": "<", "value": 25},
+            "then": {"clarity": "slight", "clarity_label": "အနည်းငယ်"},
+            "except": {
+              "id": "C4",
+              "desc": "diff < 10 → နှစ်ဖက်ကြား (borderline)",
+              "if": {"attr": "diff", "op": "<", "value": 10},
+              "then": {"borderline": true},
+              "cornerstone": {"diff": 4}
+            }
+          }
+        }
+      }
+    },
+    "confidence": {
+      "id": "K0",
+      "desc": "Default: ယုံကြည်စိတ်ချရ",
+      "if": true,
+      "then": {"low_confidence": false},
+      "except": {
+        "id": "K1",
+        "desc": "ကြားနေ (Neutral) အဖြေ 50% ထက်ပိုရင် ယုံကြည်မှုနည်း",
+        "if": {"attr": "neutral_ratio", "op": ">", "value": 0.5},
+        "then": {"low_confidence": true},
+        "cornerstone": {"neutral_ratio": 0.7}
+      }
+    }
+  }
+}

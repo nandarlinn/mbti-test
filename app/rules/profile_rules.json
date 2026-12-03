@@ -1,0 +1,86 @@
+{
+  "description": "Type-level RDR knowledge base. Case attributes: type, borderline_dims (list), borderline_count, low_confidence_dims (list), low_confidence_count.",
+  "trees": {
+    "profile": {
+      "id": "P0",
+      "desc": "Default: ရလဒ် type ရဲ့ profile ကို ပြ",
+      "if": true,
+      "then": {"profile_key": "$type", "show_similar": false},
+      "except": {
+        "id": "P1",
+        "desc": "Borderline dimension ရှိရင် ဆင်တူ type တွေပါ ပြ",
+        "if": {"attr": "borderline_count", "op": ">=", "value": 1},
+        "then": {"show_similar": true},
+        "cornerstone": {"type": "INTJ", "borderline_dims": ["J-P"]}
+      }
+    },
+    "warn_confidence": {
+      "id": "W0",
+      "desc": "Default: သတိပေးချက် မရှိ",
+      "if": true,
+      "then": {"warnings": []},
+      "except": {
+        "id": "W1",
+        "desc": "Dimension တစ်ခုခုမှာ ကြားနေ အဖြေများလွန်း",
+        "if": {"attr": "low_confidence_count", "op": ">=", "value": 1},
+        "then": {"warnings": ["ကြားနေ (Neutral) အဖြေ အများကြီး ရွေးထားလို့ ရလဒ် တိကျမှု နည်းနိုင်ပါတယ်။ ကိုယ့်ကို ပိုနီးစပ်တဲ့ ဘက်ကို ရွေးပြီး ပြန်ဖြေကြည့်ပါ။"]}
+      }
+    },
+    "warn_unclear": {
+      "id": "U0",
+      "desc": "Default: သတိပေးချက် မရှိ",
+      "if": true,
+      "then": {"warnings": []},
+      "except": {
+        "id": "U1",
+        "desc": "Borderline dimension 2 ခုနဲ့အထက် ရှိရင် ရလဒ် မရှင်းလင်း",
+        "if": {"attr": "borderline_count", "op": ">=", "value": 2},
+        "then": {"warnings": ["Dimension ၂ ခုထက်ပိုပြီး နှစ်ဖက်ကြားမှာ ရှိနေလို့ ဆင်တူ type တွေကိုပါ ဖတ်ကြည့်ဖို့ အကြံပြုပါတယ်။"]}
+      }
+    },
+    "note_ei": {
+      "id": "NE0",
+      "if": true,
+      "then": {"notes": []},
+      "except": {
+        "id": "NE1",
+        "desc": "E-I borderline → Ambivert",
+        "if": {"attr": "borderline_dims", "op": "contains", "value": "E-I"},
+        "then": {"notes": ["သင်ဟာ Ambivert ဖြစ်နိုင်ပါတယ် — အခြေအနေပေါ်မူတည်ပြီး လူများနဲ့လည်း ပျော်ရွှင်နိုင်၊ တစ်ယောက်တည်း အချိန်ကိုလည်း တန်ဖိုးထားပါတယ်။"]}
+      }
+    },
+    "note_sn": {
+      "id": "NS0",
+      "if": true,
+      "then": {"notes": []},
+      "except": {
+        "id": "NS1",
+        "desc": "S-N borderline",
+        "if": {"attr": "borderline_dims", "op": "contains", "value": "S-N"},
+        "then": {"notes": ["လက်တွေ့ အချက်အလက်နဲ့ ခြုံငုံ အမြင် နှစ်ခုလုံးကို ချိန်ညှိ အသုံးပြုနိုင်သူ ဖြစ်ပါတယ်။"]}
+      }
+    },
+    "note_tf": {
+      "id": "NT0",
+      "if": true,
+      "then": {"notes": []},
+      "except": {
+        "id": "NT1",
+        "desc": "T-F borderline",
+        "if": {"attr": "borderline_dims", "op": "contains", "value": "T-F"},
+        "then": {"notes": ["ဆုံးဖြတ်ချက် ချရာမှာ ယုတ္တိနဲ့ လူတွေရဲ့ ခံစားချက် နှစ်ဖက်လုံးကို ထည့်စဉ်းစားတတ်ပါတယ်။"]}
+      }
+    },
+    "note_jp": {
+      "id": "NJ0",
+      "if": true,
+      "then": {"notes": []},
+      "except": {
+        "id": "NJ1",
+        "desc": "J-P borderline",
+        "if": {"attr": "borderline_dims", "op": "contains", "value": "J-P"},
+        "then": {"notes": ["စနစ်တကျ စီစဉ်တာနဲ့ လိုက်လျောညီထွေ ပြောင်းလဲတာ နှစ်ခုလုံးကို လိုအပ်သလို သုံးနိုင်ပါတယ်။"]}
+      }
+    }
+  }
+}
