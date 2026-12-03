@@ -72,7 +72,7 @@ Code ပြင်စရာ မလိုဘဲ JSON မှာ `except` node အ�
    ```
    Push တိုင်း GitHub Actions က test တွေကို run ပါတယ်။
 2. [render.com](https://render.com) → GitHub နဲ့ sign in → **New → Blueprint** → repo ကို ရွေး → **Apply**
-3. `render.yaml` အတိုင်း build/deploy လုပ်ပြီး `https://<service-name>.onrender.com` URL ရပါမယ်။
+3. `render.yaml` အတိုင်း build/deploy လုပ်ပြီး `https://mbti-test-my.onrender.com/` URL ရပါမယ်။
    နောက်ပိုင်း `main` ကို push တိုင်း အလိုလို ပြန် deploy ပါတယ်။
 
 > Free plan မှာ ၁၅ မိနစ် မသုံးရင် server sleep ဖြစ်ပြီး ပြန်ဖွင့်ရင် စက္ကန့် ၃၀–၅၀ ခန့် ကြာနိုင်ပါတယ်။
