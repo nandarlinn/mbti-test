@@ -67,6 +67,34 @@ Code ပြင်စရာ မလိုဘဲ JSON မှာ `except` node အ�
 - Dimension rules ရဲ့ attributes: `pct_first`, `diff`, `neutral_ratio`, `first`, `second`, `tiebreak`, ...
 - Profile rules ရဲ့ attributes: `type`, `borderline_dims`, `borderline_count`, `low_confidence_count`
 
+## Deploy (GitHub Actions → Cloudflare Workers)
+
+`main` branch ကို push တိုင်း `.github/workflows/deploy-cloudflare.yml` က test run ပြီး Cloudflare Workers (Python) ပေါ် deploy လုပ်ပါတယ်။
+
+```
+cloudflare/
+  wrangler.toml    Worker config (name, Python flag, JSON rules, static assets)
+  pyproject.toml   Worker dependencies (fastapi) + tooling (workers-py)
+  src/worker.py    Cloudflare entry point → FastAPI app
+  build.sh         app/, data.json, static/ ကို Worker folder ထဲ copy ကူး
+```
+
+One-time setup:
+
+1. Cloudflare dashboard → **My Profile → API Tokens → Create Token** → template **Edit Cloudflare Workers** → Create → token ကို copy ကူးပါ။
+2. Account ID: dashboard → **Workers & Pages** → right sidebar ရဲ့ **Account ID**။
+3. GitHub repo → **Settings → Secrets and variables → Actions → New repository secret**:
+   - `CLOUDFLARE_API_TOKEN` = step 1 ရဲ့ token
+   - `CLOUDFLARE_ACCOUNT_ID` = step 2 ရဲ့ ID
+4. `main` ကို push လုပ်ပါ (ဒါမှမဟုတ် **Actions → deploy-cloudflare → Run workflow**)။
+   URL: `https://mbti-test-my.<your-subdomain>.workers.dev`
+
+Local မှာ Worker အဖြစ် စမ်းရန် ([uv](https://docs.astral.sh/uv/) ≥ 0.13.4 နဲ့ Node.js လိုပါတယ်):
+
+```bash
+cd cloudflare && ./build.sh && uv sync && uv run pywrangler dev
+```
+
 ## Deploy (GitHub + Render)
 
 1. GitHub မှာ repository အသစ် ဖန်တီးပြီး push လုပ်ပါ:
