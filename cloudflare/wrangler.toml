@@ -1,0 +1,15 @@
+name = "mbti-test-my"
+main = "src/worker.py"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["python_workers"]
+
+# Python Workers upload only *.py by default; the app also reads JSON rule files.
+[[rules]]
+type = "Text"
+globs = ["**/*.json"]
+fallthrough = true
+
+# index.html and /static/* are served straight from Cloudflare's CDN (built by build.sh).
+# Anything else (the /api/* routes) goes to the FastAPI Worker.
+[assets]
+directory = "./public"

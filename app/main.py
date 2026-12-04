@@ -44,4 +44,5 @@ def index():
     return FileResponse(STATIC_DIR / "index.html")
 
 
-app.mount("/static", StaticFiles(directory=Path(STATIC_DIR)), name="static")
+# check_dir=False: on Cloudflare Workers the static files are served as assets instead.
+app.mount("/static", StaticFiles(directory=Path(STATIC_DIR), check_dir=False), name="static")
